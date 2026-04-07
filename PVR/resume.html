@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhargav Ram Kumar | BRHAX · Hacker Resume</title>
+  <!-- ============================================================
+       📸 ADD YOUR PHOTO HERE
+       Replace the URL below with your own image link.
+       Options:
+         - Direct URL  → "https://i.imgur.com/yourphoto.jpg"
+         - Local file  → "photo.jpg"  (place it next to index.html)
+       Recommended: 140×140 px, square crop
+  ============================================================ -->
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0a0f1a, #03060c);
+      font-family: 'Fira Code', 'Courier New', monospace;
+      color: #c3ff9e;
+      padding: 2rem;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .resume-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #0b0e17dd;
+      backdrop-filter: blur(2px);
+      border: 1px solid #2eff9e40;
+      border-radius: 28px;
+      box-shadow: 0 0 30px rgba(46, 255, 158, 0.2), inset 0 0 10px rgba(0,255,0,0.05);
+      overflow: hidden;
+      padding: 1.8rem 2rem 2.5rem 2rem;
+    }
+
+    /* Scanline overlay effect */
+    .resume-container::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.05) 2px,
+        rgba(0,0,0,0.05) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .photo-section {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px dashed #2eff9e60;
+      padding-bottom: 1.8rem;
+    }
+
+    .photo-frame {
+      display: inline-block;
+      background: #000000aa;
+      border: 2px solid #2eff9e;
+      border-radius: 50%;
+      padding: 0.5rem;
+      box-shadow: 0 0 0 2px #0f0, 0 0 0 5px #0a0f1a;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      box-shadow: 0 0 0 3px #2eff9e, 0 0 20px #2eff9e60, 0 0 0 8px #0f2120;
+    }
+
+    .photo-frame img {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #2eff9e;
+      display: block;
+      width: 140px;
+      height: 140px;
+      filter: hue-rotate(80deg) saturate(1.2);
+    }
+
+    .photo-hint {
+      font-size: 0.7rem;
+      color: #6affb0;
+      background: #0f141f;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-top: 0.7rem;
+      font-family: monospace;
+      border: 1px solid #2eff9e30;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .status-badge span {
+      background: #0f1e14;
+      border-left: 4px solid #2eff9e;
+      border-right: 4px solid #2eff9e;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: inline-block;
+      letter-spacing: 0.5px;
+      color: #c3ff9e;
+    }
+
+    .section {
+      margin: 1.8rem 0 1.5rem 0;
+      border-left: 3px solid #2eff9e;
+      padding-left: 1.2rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+      color: #f0ffb0;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: ">";
+      font-weight: bold;
+      color: #2eff9e;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .grid-info {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .term-label {
+      color: #8dffb0;
+      font-weight: 600;
+    }
+
+    .term-value {
+      color: #cce6d0;
+    }
+
+    .exp-item,
+    .project-item {
+      margin-bottom: 1rem;
+    }
+
+    .exp-title {
+      font-weight: bold;
+      color: #b3ffcf;
+      font-size: 1rem;
+    }
+
+    .exp-date {
+      color: #6effa5;
+      font-size: 0.78rem;
+      font-family: monospace;
+    }
+
+    .exp-desc {
+      margin-top: 0.35rem;
+      margin-left: 0.5rem;
+      list-style-type: none;
+    }
+
+    .exp-desc li {
+      margin-bottom: 0.3rem;
+      position: relative;
+      padding-left: 2.8rem;
+      color: #b0d8b8;
+      font-size: 0.9rem;
+    }
+
+    .exp-desc li::before {
+      content: "└─>";
+      position: absolute;
+      left: 0;
+      color: #2eff9e;
+      font-weight: bold;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px dashed #2eff9e30;
+      margin: 1.5rem 0;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: #5d9e7a;
+      margin-bottom: 1rem;
+    }
+
+    .footer-gpg {
+      font-size: 0.7rem;
+      text-align: center;
+      border-top: 1px solid #2eff9e30;
+      padding-top: 1rem;
+      color: #5d9e7a;
+      letter-spacing: 0.5px;
+    }
+
+    /* Blinking cursor effect */
+    .cursor::after {
+      content: "_";
+      animation: blink 1s step-end infinite;
+      color: #2eff9e;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Glow pulse on section borders */
+    @keyframes glowPulse {
+      0%, 100% { border-left-color: #2eff9e; }
+      50%       { border-left-color: #8dffb0; }
+    }
+
+    .section:hover {
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 0.75rem; }
+      .resume-container { padding: 1rem; border-radius: 16px; }
+      .grid-info { grid-template-columns: 1fr; }
+      .ascii-header { font-size: 0.45rem; }
+      .status-badge span { font-size: 0.7rem; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .resume-container { box-shadow: none; border: 1px solid #ccc; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="resume-container">
+
+  <!-- ===== PHOTO ===== -->
+  <div class="photo-section">
+    <div class="photo-frame">
+      <!-- ✏️ LINE 17 — REPLACE THE src VALUE WITH YOUR PHOTO PATH OR URL -->
+      <img
+        id="profile-photo"
+        src="e:\PVR\Anonymous_emblem.svg.png"
+        alt="Bhargav Ram Kumar"
+        width="140"
+        height="140"
+      >
+      <!-- ✏️ END PHOTO -->
+    </div>
+    <div class="photo-hint">⬡ member of offensive cyber security ⬡</div>
+  </div>
+
+
+  <div class="status-badge">
+    <span>⟐ BHARGAV RAM KUMAR ⟐ &nbsp;|&nbsp; BRHAX // FOUNDER &nbsp;|&nbsp; "Zero Trust, Infinite Offense"</span>
+  </div>
+
+  <!-- ===== CONTACT ===== -->
+  <div class="section">
+    <div class="section-title">[ CONTACT &amp; CREDENTIALS ]</div>
+    <div class="grid-info">
+      <span class="term-label">$ handle:</span>
+      <span class="term-value cursor">0xBHARGAV | <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ceee4edfeebedfacceefee4edf4a2e5e3">[email&#160;protected]</a></span>
+
+      <span class="term-label">$ location:</span>
+      <span class="term-value">Cyberia / MIT Campus / Hyderabad</span>
+
+      <span class="term-label">$ PGP:</span>
+      <span class="term-value">FINGERPRINT: 7A1F B3C0 D45E | KeyID: 0xBH4X</span>
+
+      <span class="term-label">$ company:</span>
+      <span class="term-value">[ Founder ] BRHAX Software Solutions</span>
+
+      <span class="term-label">$ status:</span>
+      <span class="term-value">[ LIVE ] Bug bounty &amp; Red Teaming</span>
+    </div>
+  </div>
+
+  <!-- ===== EDUCATION ===== -->
+  <div class="section">
+    <div class="section-title">[ ROOT ACCESS :: EDUCATION ]</div>
+
+    <div class="exp-item">
+      <div class="exp-title">Massachusetts Institute of Technology (MIT)</div>
+      <div class="exp-date">2022 – 2024 | M.Sc. Cybersecurity &amp; Cryptography</div>
+      <ul class="exp-desc">
+        <li>Research: AI-driven intrusion deception &amp; covert channel exploits</li>
+        <li>Teaching assistant: Offensive Security Lab</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-title">Sasi Intermediate College</div>
+      <div class="exp-date">2018 – 2020 | MPC + Computer Science</div>
+      <ul class="exp-desc">
+        <li>CTF team captain – 3x state-level winner</li>
+        <li>Built first network sniffer in Python (educational research)</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-title">Sri Chaitanya Techno School</div>
+      <div class="exp-date">2006 – 2018 | High School + CS specialization</div>
+      <ul class="exp-desc">
+        <li>Developed key concepts in binary exploitation at age 16</li>
+        <li>Gold medal – National Cyber Olympiad</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== WORK HISTORY ===== -->
+  <div class="section">
+    <div class="section-title">[ EXPLOIT CHAIN :: WORK HISTORY ]</div>
+
+    <div class="exp-item">
+      <div class="exp-title">Owner &amp; Principal Hacker @ BRHAX Software Solutions</div>
+      <div class="exp-date">2024 – present | Remote / Global</div>
+      <ul class="exp-desc">
+        <li>Founded offensive security boutique – clients: fintech, healthcare, IoT manufacturers</li>
+        <li>Developed proprietary C2 framework "BRHAX-C2" with stealth EDR bypass</li>
+        <li>Discovered 0-day in widely used VPN gateway (CVE-2025-1337 assigned)</li>
+        <li>Annual revenue growth 340% – 8-figure contract with ASEAN bank</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-title">Head Cyber Security Professional @ [REDACTED CORP]</div>
+      <div class="exp-date">2021 – 2024 | Lead offensive &amp; defensive strategy</div>
+      <ul class="exp-desc">
+        <li>Managed red team of 12 – simulated APT campaigns across 3 continents</li>
+        <li>Reduced mean time to detect (MTTD) by 73% using custom detection engineering</li>
+        <li>Architected threat hunting platform used by 500+ SOC analysts</li>
+        <li>Recovered $4.2M in potential ransomware losses via proactive tabletop</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== SKILLS ===== -->
+  <div class="section">
+    <div class="section-title">[ WEAPONS &amp; TOOLKIT ]</div>
+    <div class="grid-info">
+      <span class="term-label">$ OS:</span>
+      <span class="term-value">Arch | Kali | BlackArch | Qubes</span>
+
+      <span class="term-label">$ lang:</span>
+      <span class="term-value">Rust, Python, C, Nim, Bash, JS</span>
+
+      <span class="term-label">$ tools:</span>
+      <span class="term-value">Ghidra, Binary Ninja, Metasploit, Cobalt Strike, BloodHound, Burp Suite</span>
+
+      <span class="term-label">$ cloud:</span>
+      <span class="term-value">AWS pentest, Azure AD exploitation, GCP red team</span>
+
+      <span class="term-label">$ certs:</span>
+      <span class="term-value">OSCP (2022) | OSEP | CRTO | GREM (in progress)</span>
+    </div>
+  </div>
+
+  <!-- ===== BUG BOUNTY ===== -->
+  <div class="section">
+    <div class="section-title">[ EXPLOITS // BUG BOUNTY ]</div>
+
+    <div class="project-item">
+      <span class="term-label">🏆 HackerOne:</span>
+      <span class="term-value">Top 1% | $127k+ bounties (Microsoft, Google, GitHub)</span>
+    </div>
+    <div class="project-item">
+      <span class="term-label">🔓 BRHAX-Nyx:</span>
+      <span class="term-value">Automated phishing &amp; adversary emulation framework</span>
+    </div>
+    <div class="project-item">
+      <span class="term-label">🎙️ Speaking:</span>
+      <span class="term-value">DEF CON 2024 | Nullcon 2025 | BSides Delhi</span>
+    </div>
+    <div class="project-item">
+      <span class="term-label">📡 CVE:</span>
+      <span class="term-value">CVE-2024-4432, CVE-2025-0192 (RCE chain in ICS systems)</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-meta">
+    <span>&gt;_ last breach simulation: 04/2026 – success rate 98%</span>
+    <span>&gt;_ gpg --verify bhargav_resume.asc</span>
+  </div>
+
+  <div class="footer-gpg">
+    [*] PGP encrypted contygggyyyyyyyyyyyyyy
